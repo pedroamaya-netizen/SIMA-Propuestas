@@ -1,0 +1,23 @@
+{
+  "name": "sima-brand-guidelines",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SIMA — Guía Rápida de Identidad Visual (Submarca Oficial SENIAT · Manual Septiembre 2026)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^3.4.13",
+    "vite": "^5.4.8"
+  }
+}

@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Georama', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    color: #010101;
+    background-color: #ffffff;
+  }
+
+  body {
+    font-family: 'Georama', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #1a1f53;
+    outline-offset: 2px;
+  }
+}
+
+/* Swiss architectural grids */
+.swiss-grid-bg {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(226, 229, 236, 0.72) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 229, 236, 0.72) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.swiss-grid-dark {
+  background-color: #1a1f53;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle 30-degree isometric brand patterns derived from SIMA isotipo geometry */
+.isometric-pattern-light {
+  background-color: #f4f5f8;
+  background-image:
+    repeating-linear-gradient(30deg, rgba(26, 31, 83, 0.06) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(150deg, rgba(26, 31, 83, 0.06) 0 1px, transparent 1px 28px);
+}
+
+.isometric-pattern-dark {
+  background-color: #1a1f53;
+  background-image:
+    repeating-linear-gradient(30deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(150deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 28px);
+}
+
+/* Red accent 1X protection zone hatching */
+.clearspace-hatch-red {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(193, 32, 55, 0.085),
+    rgba(193, 32, 55, 0.085) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+.clearspace-hatch-red-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(193, 32, 55, 0.2),
+    rgba(193, 32, 55, 0.2) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* Cotton paper tactile texture for 01.6 Bajo Relieve */
+.paper-cotton {
+  background-color: #f3f0e8;
+  background-image:
+    radial-gradient(rgba(120, 112, 98, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 0),
+    linear-gradient(135deg, #f8f6f0 0%, #ede9df 100%);
+  background-size: 14px 14px, 19px 19px, 100% 100%;
+  background-position: 0 0, 7px 9px, 0 0;
+}
+
+/* Matte dark navy cardstock for 01.6 Barniz UV */
+.cardstock-navy {
+  background: radial-gradient(circle at 25% 20%, #232968 0%, #1a1f53 55%, #12163d 100%);
+}
+
+/* Toast animation */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f5f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfd5e2;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1a1f53;
+}
