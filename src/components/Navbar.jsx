@@ -37,7 +37,7 @@ export default function Navbar({
         </a>
 
         {/* Center: Clean Frameless Section Links (Desktop) */}
-        <nav aria-label="Navegación de secciones" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Navegación de secciones" className="hidden lg:flex items-center gap-5 xl:gap-7">
           {NAV_LINKS.map((link) => {
             const isCurrent = activeSection === link.id;
             return (

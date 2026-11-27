@@ -6,7 +6,8 @@ import HeroSection from './components/HeroSection.jsx';
 import Section01Logo from './components/Section01Logo.jsx';
 import Section02Color from './components/Section02Color.jsx';
 import Section03Typography from './components/Section03Typography.jsx';
-import Section04System from './components/Section04System.jsx';
+import Section04Resources from './components/Section04Resources.jsx';
+import Section05Mockups from './components/Section05Mockups.jsx';
 import ToastPill from './components/ToastPill.jsx';
 import { IconArrowUp } from './components/CustomsIcons.jsx';
 
@@ -77,7 +78,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Deterministic scroll spy for frameless center links (handles both smooth scroll & instant jumps)
+  // Deterministic scroll spy for frameless center links
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((item) => item.id);
     let rafId = null;
@@ -89,7 +90,7 @@ export default function App() {
         return;
       }
 
-      const threshold = 150;
+      const threshold = 160;
       let current = sectionIds[0];
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -173,7 +174,7 @@ export default function App() {
         return true;
       }
     } catch {
-      // fall through to synchronous fallback
+      // fallback
     }
     try {
       return legacyCopy(text);
@@ -260,27 +261,33 @@ export default function App() {
           onCopyShareLink={handleCopyShareLink}
         />
 
-        {/* Sección 01 — Arquitectura y Versiones del Logotipo (#f5f5f7) */}
+        {/* Sección 01 — Logotipo 100% Digital (#f5f5f7) */}
         <Section01Logo
           activeProposal={activeProposal}
           isSwapping={isSwapping}
         />
 
-        {/* Sección 02 — Paleta de Colores Institucional (#ffffff) */}
+        {/* Sección 02 — Color Orientado a Pantallas (#ffffff) */}
         <Section02Color onCopyColor={handleCopyColor} />
 
-        {/* Sección 03 — Sistema Tipográfico Georama (#f5f5f7) */}
+        {/* Sección 03 — Tipografía Georama (#f5f5f7) */}
         <Section03Typography />
 
-        {/* Sección 04 — Sistema Gráfico y Restricciones (#ffffff) */}
-        <Section04System
+        {/* Sección 04 — Fotografía y Recursos Digitales (#ffffff) */}
+        <Section04Resources
+          activeProposal={activeProposal}
+          isSwapping={isSwapping}
+        />
+
+        {/* Sección 05 — Aplicaciones Digitales Multiplataforma (#f5f5f7) */}
+        <Section05Mockups
           activeProposal={activeProposal}
           isSwapping={isSwapping}
         />
       </main>
 
-      {/* Minimal Editorial Footer (#f5f5f7) */}
-      <footer className="bg-gallery-mist border-t border-gallery-hairline py-12">
+      {/* Minimal Editorial Footer (#ffffff alternating cleanly after #f5f5f7) */}
+      <footer className="bg-gallery-white border-t border-gallery-hairline py-12">
         <div className="max-w-[1180px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <p className="text-[16px] font-semibold tracking-sima lowercase text-seniat-blue">
@@ -290,7 +297,7 @@ export default function App() {
               </span>
             </p>
             <p className="mt-1 text-[13px] text-ink-secondary">
-              SENIAT · Guía Rápida de Identidad Visual · Propuesta activa:{' '}
+              SENIAT · Guía Digital de Identidad Visual · Propuesta activa:{' '}
               <span className="font-medium text-ink-primary tabular-nums-georama">
                 {activeProposal.name} ({activeProposal.fileName})
               </span>
@@ -307,7 +314,7 @@ export default function App() {
             <a
               href="#propuestas"
               onClick={() => setActiveSection('propuestas')}
-              className="inline-flex items-center gap-1.5 min-h-[36px] px-4 py-1.5 rounded-pill bg-white border border-gallery-hairline text-[12.5px] font-medium text-ink-primary hover:border-seniat-blue ui-press"
+              className="inline-flex items-center gap-1.5 min-h-[36px] px-4 py-1.5 rounded-pill bg-gallery-mist border border-gallery-hairline text-[12.5px] font-medium text-ink-primary hover:border-seniat-blue ui-press"
             >
               <IconArrowUp className="w-3.5 h-3.5 text-seniat-blue" />
               <span>Subir</span>

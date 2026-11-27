@@ -269,6 +269,105 @@
   background-size: 24px 24px;
 }
 
+/* Subtle digital vector patterns for Section 04 corporate resources */
+.pattern-isometric-light {
+  background-color: #ffffff;
+  background-image:
+    repeating-linear-gradient(30deg, rgba(26, 31, 83, 0.065) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(150deg, rgba(26, 31, 83, 0.065) 0 1px, transparent 1px 26px);
+}
+
+.pattern-isometric-dark {
+  background-color: #1a1f53;
+  background-image:
+    repeating-linear-gradient(30deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(150deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 26px);
+}
+
+.pattern-dots-light {
+  background-color: #f5f5f7;
+  background-image: radial-gradient(rgba(26, 31, 83, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Responsive data table with sticky context & container-query stacked fallback */
+.sima-table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.sima-data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.sima-data-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: #f5f5f7;
+}
+
+.sima-data-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background-color: #ffffff;
+  z-index: 1;
+}
+
+@container (width < 600px) {
+  .sima-data-table,
+  .sima-data-table thead,
+  .sima-data-table tbody,
+  .sima-data-table tr,
+  .sima-data-table th,
+  .sima-data-table td {
+    display: block;
+  }
+
+  .sima-data-table thead {
+    display: none;
+  }
+
+  .sima-data-table tbody tr {
+    border-bottom: 1px solid #d6d6d6;
+    padding: 14px 16px;
+  }
+
+  .sima-data-table tbody th {
+    position: static;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid #e6e6e8;
+    margin-bottom: 8px;
+  }
+
+  .sima-data-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border: 0;
+  }
+
+  .sima-data-table tbody td[data-stacked='true'] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .sima-data-table tbody td::before {
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 500;
+    color: #707070;
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
 /* Custom Range Slider (Georama / SENIAT Blue) */
 .sima-slider {
   -webkit-appearance: none;

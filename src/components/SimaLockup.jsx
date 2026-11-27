@@ -2,7 +2,7 @@ import React from 'react';
 import IsotipoAsset from './IsotipoAsset.jsx';
 
 /**
- * Official SIMA Brand Lockups (Manual SENIAT)
+ * Official SIMA Digital Brand Lockups (SENIAT)
  *
  * Variants:
  * - 'horizontal' : Isotipo izquierda + "sima" + descriptor abajo
@@ -11,14 +11,17 @@ import IsotipoAsset from './IsotipoAsset.jsx';
  * - 'extendida'  : Isotipo + "sima" | divisor 1px | descriptor a la derecha
  * - 'isotipo'    : Isotipo puro aislado
  *
- * Official surface coexistence:
- * - surface="light" (#FFFFFF): original tricolor isotipo + #1A1F53 typography
- * - surface="dark"  (#1A1F53): original tricolor isotipo + #FFFFFF typography
+ * Tones:
+ * - 'original'   : Original full-color isotipo (with #1A1F53 or #FFFFFF text)
+ * - 'mono-white' : Pure white negative version (#FFFFFF) for dark/photo surfaces
+ * - 'mono-black' : Pure black monochromatic version (#000000)
+ * - 'grayscale'  : Grayscale muted version for disabled/watermark UI states
  */
 export default function SimaLockup({
   proposal,
   variant = 'horizontal',
   surface = 'light',
+  tone = 'original',
   size = 'md',
   eager = false,
   className = '',
@@ -28,11 +31,35 @@ export default function SimaLockup({
 }) {
   const isDark = surface === 'dark';
 
-  const primaryText = isDark ? 'text-white' : 'text-seniat-blue';
-  const descriptorText = isDark ? 'text-white/85' : 'text-seniat-blue/80';
-  const dividerBg = isDark ? 'bg-white/30' : 'bg-seniat-blue/25';
+  let primaryText = isDark ? 'text-white' : 'text-seniat-blue';
+  let descriptorText = isDark ? 'text-white/85' : 'text-seniat-blue/80';
+  let dividerBg = isDark ? 'bg-white/30' : 'bg-seniat-blue/25';
+
+  if (tone === 'mono-black') {
+    primaryText = 'text-[#000000]';
+    descriptorText = 'text-[#000000]/80';
+    dividerBg = 'bg-[#000000]/30';
+  } else if (tone === 'mono-white') {
+    primaryText = 'text-white';
+    descriptorText = 'text-white/85';
+    dividerBg = 'bg-white/35';
+  } else if (tone === 'grayscale') {
+    primaryText = 'text-[#6E6E73]';
+    descriptorText = 'text-[#8E8E93]';
+    dividerBg = 'bg-[#8E8E93]/40';
+  }
 
   const scales = {
+    xs: {
+      iconH: 'w-7 h-7',
+      iconV: 'w-8 h-8',
+      iconSolo: 'w-9 h-9',
+      wordmark: 'text-[20px] leading-[0.94]',
+      descriptor: 'text-[7.5px] leading-[1.2]',
+      gap: 'gap-2',
+      dividerH: 'h-5',
+      extDescWidth: 'max-w-[104px]',
+    },
     sm: {
       iconH: 'w-11 h-11',
       iconV: 'w-12 h-12',
@@ -41,7 +68,7 @@ export default function SimaLockup({
       descriptor: 'text-[9.5px] leading-[1.25]',
       gap: 'gap-3',
       dividerH: 'h-8',
-      extDescWidth: 'max-w-[132px]',
+      extDescWidth: 'max-w-[138px]',
     },
     md: {
       iconH: 'w-14 h-14 sm:w-16 sm:h-16',
@@ -51,7 +78,7 @@ export default function SimaLockup({
       descriptor: 'text-[11px] sm:text-[12px] leading-[1.3]',
       gap: 'gap-3.5 sm:gap-4',
       dividerH: 'h-11',
-      extDescWidth: 'max-w-[162px]',
+      extDescWidth: 'max-w-[168px]',
     },
     lg: {
       iconH: 'w-16 h-16 sm:w-20 sm:h-20',
@@ -61,17 +88,7 @@ export default function SimaLockup({
       descriptor: 'text-[12px] sm:text-[13.5px] leading-[1.32]',
       gap: 'gap-4 sm:gap-5',
       dividerH: 'h-12',
-      extDescWidth: 'max-w-[186px]',
-    },
-    hero: {
-      iconH: 'w-20 h-20 sm:w-24 sm:h-24',
-      iconV: 'w-24 h-24 sm:w-28 sm:h-28',
-      iconSolo: 'w-28 h-28 sm:w-32 sm:h-32',
-      wordmark: 'text-[52px] sm:text-[64px] leading-[0.9]',
-      descriptor: 'text-[13px] sm:text-[15px] leading-[1.35]',
-      gap: 'gap-5 sm:gap-6',
-      dividerH: 'h-14',
-      extDescWidth: 'max-w-[216px]',
+      extDescWidth: 'max-w-[192px]',
     },
   };
 
@@ -83,6 +100,7 @@ export default function SimaLockup({
         <IsotipoAsset
           proposal={proposal}
           surface={surface}
+          tone={tone}
           eager={eager}
           className={s.iconSolo}
           imgClassName={isotipoImgClassName}
@@ -98,13 +116,14 @@ export default function SimaLockup({
         <IsotipoAsset
           proposal={proposal}
           surface={surface}
+          tone={tone}
           eager={eager}
           className={s.iconV}
           imgClassName={isotipoImgClassName}
           imgStyle={isotipoImgStyle}
         />
         <span
-          className={`mt-3 font-semibold tracking-sima lowercase ${s.wordmark} ${primaryText} ${wordmarkClassName}`}
+          className={`mt-2.5 font-semibold tracking-sima lowercase ${s.wordmark} ${primaryText} ${wordmarkClassName}`}
         >
           sima
         </span>
@@ -121,6 +140,7 @@ export default function SimaLockup({
         <IsotipoAsset
           proposal={proposal}
           surface={surface}
+          tone={tone}
           eager={eager}
           className={s.iconH}
           imgClassName={isotipoImgClassName}
@@ -141,6 +161,7 @@ export default function SimaLockup({
         <IsotipoAsset
           proposal={proposal}
           surface={surface}
+          tone={tone}
           eager={eager}
           className={s.iconH}
           imgClassName={isotipoImgClassName}
@@ -166,6 +187,7 @@ export default function SimaLockup({
       <IsotipoAsset
         proposal={proposal}
         surface={surface}
+        tone={tone}
         eager={eager}
         className={s.iconH}
         imgClassName={isotipoImgClassName}

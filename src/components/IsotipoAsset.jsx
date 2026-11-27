@@ -6,7 +6,9 @@ import React, { useEffect, useState } from 'react';
  * - Fallback: /logos/PNG/Asset {1|2|3}.png
  *
  * NEVER redraws or synthesizes an SVG isotipo.
- * Always preserves 100% original aspect ratio, strokes, and colors via `object-contain`.
+ * Always preserves 100% original aspect ratio via `object-contain`.
+ * Supports digital reproduction tones derived strictly from the original file:
+ * - 'original' | 'mono-white' | 'mono-black' | 'grayscale'
  */
 export default function IsotipoAsset({
   proposal,
@@ -14,6 +16,7 @@ export default function IsotipoAsset({
   imgClassName = '',
   imgStyle,
   surface = 'light',
+  tone = 'original',
   eager = false,
 }) {
   const [stage, setStage] = useState('svg');
@@ -51,6 +54,19 @@ export default function IsotipoAsset({
     );
   }
 
+  let toneFilter;
+  if (tone === 'mono-black') {
+    toneFilter = 'brightness(0)';
+  } else if (tone === 'mono-white') {
+    toneFilter = 'brightness(0) invert(1)';
+  } else if (tone === 'grayscale') {
+    toneFilter = 'grayscale(1) contrast(0.9) opacity(0.55)';
+  }
+
+  const combinedStyle = toneFilter
+    ? { filter: toneFilter, ...imgStyle }
+    : imgStyle;
+
   return (
     <div className={`relative flex items-center justify-center shrink-0 ${className}`}>
       <img
@@ -60,7 +76,7 @@ export default function IsotipoAsset({
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         draggable={false}
-        style={imgStyle}
+        style={combinedStyle}
         className={`w-full h-full object-contain select-none ${imgClassName}`}
       />
     </div>
