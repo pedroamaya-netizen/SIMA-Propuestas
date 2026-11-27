@@ -1,6 +1,6 @@
 import React from 'react';
 import IsotipoAsset from './IsotipoAsset.jsx';
-import { EightStars } from './SimaLockup.jsx';
+import { WordmarkWidthStars } from './SimaLockup.jsx';
 import { IconLink } from './CustomsIcons.jsx';
 
 export default function HeroSection({
@@ -36,9 +36,11 @@ export default function HeroSection({
             <span className="mt-2.5 text-[14px] sm:text-[16px] font-light lowercase tracking-[0.01em] text-seniat-blue/80">
               sistema integrado de manejo aduanero
             </span>
-            <EightStars
-              className="mt-3 gap-[7px] sm:gap-2 text-seniat-blue"
-              starClassName="w-[10px] h-[10px] sm:w-3 sm:h-3"
+            <WordmarkWidthStars
+              wordmarkClassName="text-[52px] sm:text-[68px] leading-[0.9]"
+              starClassName="w-[9.5px] h-[9.5px] sm:w-[11.5px] sm:h-[11.5px]"
+              colorClassName="text-seniat-blue"
+              className="mt-3"
             />
           </div>
         </div>

@@ -2,13 +2,13 @@ import React from 'react';
 import IsotipoAsset from './IsotipoAsset.jsx';
 
 /**
- * 8 institutional 5-pointed stars aligned horizontally (SENIAT / SIMA sub-brand signature).
- * Color adapts strictly to the surface/tone (#272F6E on light, #FFFFFF on dark, etc.).
+ * 8 institutional 5-pointed stars aligned horizontally with justify-between.
+ * Always stretches across the exact rendered width of the word "sima".
  */
-export function EightStars({ className = '', starClassName = 'w-2.5 h-2.5' }) {
+export function EightStars({ className = '', starClassName = 'w-2 h-2' }) {
   return (
     <span
-      className={`inline-flex items-center justify-center ${className}`}
+      className={`flex items-center justify-between w-full ${className}`}
       aria-hidden="true"
     >
       {Array.from({ length: 8 }).map((_, idx) => (
@@ -26,21 +26,41 @@ export function EightStars({ className = '', starClassName = 'w-2.5 h-2.5' }) {
 }
 
 /**
+ * Renders the 8 stars constrained to the exact rendered width of "sima"
+ * even when placed below a wider descriptor line.
+ */
+export function WordmarkWidthStars({
+  wordmarkClassName,
+  starClassName,
+  colorClassName,
+  className = '',
+}) {
+  return (
+    <span className={`inline-grid ${className}`} aria-hidden="true">
+      <span
+        className={`col-start-1 row-start-1 invisible h-0 overflow-hidden select-none pointer-events-none font-semibold tracking-sima lowercase ${wordmarkClassName}`}
+      >
+        sima
+      </span>
+      <EightStars
+        className={`col-start-1 row-start-1 ${colorClassName}`}
+        starClassName={starClassName}
+      />
+    </span>
+  );
+}
+
+/**
  * Official SIMA Digital Brand Lockups (SENIAT) — All dispositions include the 8 stars
+ * matched to the exact rendered width of "sima" (justify-between).
  *
  * Variants:
- * - 'horizontal'        : Isotipo izq + "sima" + descriptor + 8 estrellas centradas debajo
- * - 'vertical'          : Isotipo arriba + "sima" + descriptor + 8 estrellas centradas debajo
- * - 'sintesis'          : Isotipo izq + "sima" + 8 estrellas debajo de "sima" (sin descriptor)
- * - 'sintesis-vertical' : Isotipo arriba + "sima" + 8 estrellas debajo de "sima" (sin descriptor)
- * - 'extendida'         : Isotipo + ("sima" + 8 estrellas debajo) | divisor 1px | descriptor a la derecha
+ * - 'horizontal'        : Isotipo izq + "sima" + descriptor + 8 estrellas (ancho "sima") centradas debajo
+ * - 'vertical'          : Isotipo arriba + "sima" + descriptor + 8 estrellas (ancho "sima") centradas debajo
+ * - 'sintesis'          : Isotipo izq + "sima" + 8 estrellas (ancho "sima") justo debajo
+ * - 'sintesis-vertical' : Isotipo arriba + "sima" + 8 estrellas (ancho "sima") justo debajo
+ * - 'extendida'         : Isotipo + ("sima" + 8 estrellas ancho "sima") | divisor 1px | descriptor a la derecha
  * - 'isotipo'           : Isotipo puro aislado
- *
- * Tones:
- * - 'original'   : Original full-color isotipo (with #272F6E or #FFFFFF text & 8 stars)
- * - 'mono-white' : Pure white negative version (#FFFFFF) for dark/photo surfaces
- * - 'mono-black' : Pure black monochromatic version (#000000)
- * - 'grayscale'  : Grayscale muted version for disabled/watermark UI states
  */
 export default function SimaLockup({
   proposal,
@@ -81,8 +101,7 @@ export default function SimaLockup({
       iconSolo: 'w-9 h-9',
       wordmark: 'text-[20px] leading-[0.92]',
       descriptor: 'text-[7.5px] leading-[1.2]',
-      star: 'w-[5.5px] h-[5.5px]',
-      starGap: 'gap-[3px]',
+      star: 'w-[4px] h-[4px]',
       starMt: 'mt-1',
       gap: 'gap-2',
       dividerH: 'h-7',
@@ -94,8 +113,7 @@ export default function SimaLockup({
       iconSolo: 'w-14 h-14',
       wordmark: 'text-[28px] leading-[0.92]',
       descriptor: 'text-[9.5px] leading-[1.24]',
-      star: 'w-[7px] h-[7px]',
-      starGap: 'gap-[4px]',
+      star: 'w-[5.5px] h-[5.5px]',
       starMt: 'mt-1.5',
       gap: 'gap-3',
       dividerH: 'h-9',
@@ -107,8 +125,7 @@ export default function SimaLockup({
       iconSolo: 'w-20 h-20',
       wordmark: 'text-[36px] sm:text-[42px] leading-[0.9]',
       descriptor: 'text-[11px] sm:text-[12px] leading-[1.28]',
-      star: 'w-[8.5px] h-[8.5px]',
-      starGap: 'gap-[5px]',
+      star: 'w-[6.5px] h-[6.5px] sm:w-[7.5px] sm:h-[7.5px]',
       starMt: 'mt-2',
       gap: 'gap-3.5 sm:gap-4',
       dividerH: 'h-12',
@@ -120,8 +137,7 @@ export default function SimaLockup({
       iconSolo: 'w-24 h-24',
       wordmark: 'text-[44px] sm:text-[54px] leading-[0.88]',
       descriptor: 'text-[12px] sm:text-[13.5px] leading-[1.3]',
-      star: 'w-[10px] h-[10px]',
-      starGap: 'gap-[6px]',
+      star: 'w-[8px] h-[8px] sm:w-[9.5px] sm:h-[9.5px]',
       starMt: 'mt-2.5',
       gap: 'gap-4 sm:gap-5',
       dividerH: 'h-14',
@@ -130,6 +146,7 @@ export default function SimaLockup({
   };
 
   const s = scales[size] || scales.md;
+  const fullWordmarkClasses = `${s.wordmark} ${wordmarkClassName}`;
 
   if (variant === 'isotipo') {
     return (
@@ -160,16 +177,18 @@ export default function SimaLockup({
           imgStyle={isotipoImgStyle}
         />
         <span
-          className={`mt-2.5 font-semibold tracking-sima lowercase ${s.wordmark} ${primaryText} ${wordmarkClassName}`}
+          className={`mt-2.5 font-semibold tracking-sima lowercase ${fullWordmarkClasses} ${primaryText}`}
         >
           sima
         </span>
         <span className={`mt-1.5 font-light lowercase tracking-[0.005em] ${s.descriptor} ${descriptorText}`}>
           sistema integrado de manejo aduanero
         </span>
-        <EightStars
-          className={`${s.starMt} ${s.starGap} ${primaryText}`}
+        <WordmarkWidthStars
+          wordmarkClassName={fullWordmarkClasses}
           starClassName={s.star}
+          colorClassName={primaryText}
+          className={s.starMt}
         />
       </div>
     );
@@ -187,15 +206,17 @@ export default function SimaLockup({
           imgClassName={isotipoImgClassName}
           imgStyle={isotipoImgStyle}
         />
-        <span
-          className={`mt-2 font-semibold tracking-sima lowercase ${s.wordmark} ${primaryText} ${wordmarkClassName}`}
-        >
-          sima
-        </span>
-        <EightStars
-          className={`${s.starMt} ${s.starGap} ${primaryText}`}
-          starClassName={s.star}
-        />
+        <div className="mt-2 inline-flex flex-col items-stretch w-fit">
+          <span
+            className={`font-semibold tracking-sima lowercase ${fullWordmarkClasses} ${primaryText}`}
+          >
+            sima
+          </span>
+          <EightStars
+            className={`${s.starMt} ${primaryText}`}
+            starClassName={s.star}
+          />
+        </div>
       </div>
     );
   }
@@ -212,14 +233,14 @@ export default function SimaLockup({
           imgClassName={isotipoImgClassName}
           imgStyle={isotipoImgStyle}
         />
-        <div className="inline-flex flex-col items-center">
+        <div className="inline-flex flex-col items-stretch w-fit">
           <span
-            className={`font-semibold tracking-sima lowercase ${s.wordmark} ${primaryText} ${wordmarkClassName}`}
+            className={`font-semibold tracking-sima lowercase ${fullWordmarkClasses} ${primaryText}`}
           >
             sima
           </span>
           <EightStars
-            className={`${s.starMt} ${s.starGap} ${primaryText}`}
+            className={`${s.starMt} ${primaryText}`}
             starClassName={s.star}
           />
         </div>
@@ -239,14 +260,14 @@ export default function SimaLockup({
           imgClassName={isotipoImgClassName}
           imgStyle={isotipoImgStyle}
         />
-        <div className="inline-flex flex-col items-center">
+        <div className="inline-flex flex-col items-stretch w-fit">
           <span
-            className={`font-semibold tracking-sima lowercase ${s.wordmark} ${primaryText} ${wordmarkClassName}`}
+            className={`font-semibold tracking-sima lowercase ${fullWordmarkClasses} ${primaryText}`}
           >
             sima
           </span>
           <EightStars
-            className={`${s.starMt} ${s.starGap} ${primaryText}`}
+            className={`${s.starMt} ${primaryText}`}
             starClassName={s.star}
           />
         </div>
@@ -260,7 +281,7 @@ export default function SimaLockup({
     );
   }
 
-  // Default: Principal Horizontal (Isotipo izq + "sima" + descriptor + 8 estrellas centradas debajo del bloque de texto)
+  // Default: Principal Horizontal (Isotipo izq + "sima" + descriptor + 8 estrellas ancho "sima" centradas debajo)
   return (
     <div className={`inline-flex items-center ${s.gap} ${className}`}>
       <IsotipoAsset
@@ -274,16 +295,18 @@ export default function SimaLockup({
       />
       <div className="flex flex-col items-center text-center">
         <span
-          className={`font-semibold tracking-sima lowercase ${s.wordmark} ${primaryText} ${wordmarkClassName}`}
+          className={`font-semibold tracking-sima lowercase ${fullWordmarkClasses} ${primaryText}`}
         >
           sima
         </span>
         <span className={`mt-1 font-light lowercase tracking-[0.005em] ${s.descriptor} ${descriptorText}`}>
           sistema integrado de manejo aduanero
         </span>
-        <EightStars
-          className={`${s.starMt} ${s.starGap} ${primaryText}`}
+        <WordmarkWidthStars
+          wordmarkClassName={fullWordmarkClasses}
           starClassName={s.star}
+          colorClassName={primaryText}
+          className={s.starMt}
         />
       </div>
     </div>
