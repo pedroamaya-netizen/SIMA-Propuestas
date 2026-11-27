@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   EXECUTION_MATRIX_COLUMNS,
   EXECUTION_MATRIX_ROWS,
@@ -204,6 +204,14 @@ const FILE_TREE = [
 ];
 
 export default function Section01Logo({ activeProposal, isSwapping }) {
+  const [seniatLogoSrc, setSeniatLogoSrc] = useState('/logos/SVG/Logo-seniat.svg');
+
+  const handleSeniatLogoError = () => {
+    if (seniatLogoSrc !== '/logos/PNG/Logo-seniat.png') {
+      setSeniatLogoSrc('/logos/PNG/Logo-seniat.png');
+    }
+  };
+
   return (
     <section
       id="logotipo"
@@ -717,29 +725,32 @@ export default function Section01Logo({ activeProposal, isSwapping }) {
               </p>
             </div>
 
-            <div className="my-7 rounded-[20px] border border-seniat-grid blueprint-grid px-6 py-10 flex items-center justify-center overflow-x-auto">
-              <div className="inline-flex items-center gap-5 sm:gap-7">
-                <div className="asset-swap" data-swapping={isSwapping}>
+            <div className="my-7 rounded-[20px] border border-gallery-hairline bg-white px-6 py-11 flex items-center justify-center overflow-x-auto">
+              <div className="inline-flex items-center gap-4 sm:gap-6 shrink-0">
+                <div className="asset-swap shrink-0" data-swapping={isSwapping}>
                   <SimaLockup proposal={activeProposal} variant="sintesis" size="sm" />
                 </div>
 
-                <div className="flex items-center gap-2.5 sm:gap-3" aria-hidden="true">
-                  <span className="px-1.5 py-0.5 rounded-pill bg-seniat-red/10 text-seniat-red text-[10px] font-semibold tabular-nums-georama">
+                <div className="inline-flex items-center gap-2.5 sm:gap-3.5 shrink-0" aria-hidden="true">
+                  <span className="px-2 py-0.5 rounded-pill bg-gallery-mist border border-gallery-hairline text-seniat-blue text-[10.5px] font-semibold tabular-nums-georama">
                     1X
                   </span>
-                  <span className="w-px h-12 bg-seniat-blue/40" />
-                  <span className="px-1.5 py-0.5 rounded-pill bg-seniat-red/10 text-seniat-red text-[10px] font-semibold tabular-nums-georama">
+                  <span className="w-px h-11 bg-seniat-blue" />
+                  <span className="px-2 py-0.5 rounded-pill bg-gallery-mist border border-gallery-hairline text-seniat-blue text-[10.5px] font-semibold tabular-nums-georama">
                     1X
                   </span>
                 </div>
 
-                <div className="flex flex-col items-start">
-                  <span className="text-[22px] font-bold tracking-editorial text-seniat-blue leading-none">
-                    SENIAT
-                  </span>
-                  <span className="mt-1 text-[10px] font-normal text-ink-secondary">
-                    Ente Rector / Aliado Digital
-                  </span>
+                <div className="flex items-center justify-center shrink-0">
+                  <img
+                    src={seniatLogoSrc}
+                    alt="Logotipo oficial SENIAT"
+                    onError={handleSeniatLogoError}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="h-[34px] sm:h-[38px] w-auto object-contain select-none translate-y-[2px]"
+                  />
                 </div>
               </div>
             </div>
