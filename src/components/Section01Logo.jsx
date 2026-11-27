@@ -726,20 +726,15 @@ export default function Section01Logo({ activeProposal, isSwapping }) {
             </div>
 
             <div className="my-7 rounded-[20px] border border-gallery-hairline bg-white px-6 py-11 flex items-center justify-center overflow-x-auto">
-              <div className="inline-flex items-center gap-4 sm:gap-6 shrink-0">
+              <div className="inline-flex items-center gap-6 sm:gap-8 shrink-0">
                 <div className="asset-swap shrink-0" data-swapping={isSwapping}>
                   <SimaLockup proposal={activeProposal} variant="sintesis" size="sm" />
                 </div>
 
-                <div className="inline-flex items-center gap-2.5 sm:gap-3.5 shrink-0" aria-hidden="true">
-                  <span className="px-2 py-0.5 rounded-pill bg-gallery-mist border border-gallery-hairline text-seniat-blue text-[10.5px] font-semibold tabular-nums-georama">
-                    1X
-                  </span>
-                  <span className="w-px h-11 bg-seniat-blue" />
-                  <span className="px-2 py-0.5 rounded-pill bg-gallery-mist border border-gallery-hairline text-seniat-blue text-[10.5px] font-semibold tabular-nums-georama">
-                    1X
-                  </span>
-                </div>
+                <span
+                  aria-hidden="true"
+                  className="w-px h-12 bg-seniat-blue shrink-0"
+                />
 
                 <div className="flex items-center justify-center shrink-0">
                   <img
@@ -749,7 +744,7 @@ export default function Section01Logo({ activeProposal, isSwapping }) {
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="h-[34px] sm:h-[38px] w-auto object-contain select-none translate-y-[2px]"
+                    className="h-[44px] sm:h-[48px] w-auto object-contain select-none translate-y-[2px]"
                   />
                 </div>
               </div>
