@@ -2,125 +2,375 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Apple White Gallery Editorial Surfaces */
+  --surface-white: #ffffff;
+  --surface-mist: #f5f5f7;
+  --surface-nav: rgba(250, 250, 252, 0.85);
+  --border-nav: #e6e6e8;
+  --border-hairline: #d6d6d6;
+
+  /* Editorial Ink Hierarchy */
+  --ink-primary: #1d1d1f;
+  --ink-secondary: #707070;
+
+  /* Official SENIAT / SIMA Brand Tokens */
+  --seniat-blue: #1a1f53;
+  --seniat-red: #c12037;
+  --seniat-yellow: #ffc60a;
+  --seniat-white: #ffffff;
+  --seniat-ochre: #e8b45d;
+  --seniat-black: #010101;
+  --seniat-grid: #e2e5ec;
+
+  /* Motion Tokens (Emil Kowalski / Apple Fluid Standards) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 140ms;
+  --duration-ui: 200ms;
+  --duration-swap: 180ms;
+  --duration-toast: 320ms;
+}
+
 @layer base {
   html {
-    font-family: 'Georama', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Georama', sans-serif;
     scroll-behavior: smooth;
-    color: #010101;
-    background-color: #ffffff;
+    scroll-padding-top: 72px;
+    color: var(--ink-primary);
+    background-color: var(--surface-white);
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    font-family: 'Georama', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    overflow-x: hidden;
+    font-family: 'Georama', sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--surface-white);
+    overflow-x: clip;
+    caret-color: var(--seniat-blue);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgba(26, 31, 83, 0.14);
+    color: var(--seniat-blue);
+  }
+
+  [data-surface='dark'] ::selection {
+    background-color: rgba(255, 198, 10, 0.32);
+    color: #ffffff;
   }
 
   *:focus-visible {
-    outline: 2px solid #1a1f53;
+    outline: 2px solid var(--seniat-blue);
     outline-offset: 2px;
+  }
+
+  [data-surface='dark'] *:focus-visible {
+    outline-color: #ffffff;
   }
 }
 
-/* Swiss architectural grids */
-.swiss-grid-bg {
+/* Tabular figures using Georama exclusively (zero monospace fallback) */
+.tabular-nums-georama {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky Apple-style translucent local navigation bar */
+.gallery-navbar {
+  background-color: var(--surface-nav);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-nav);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .gallery-navbar {
+    background-color: #fafafc;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Mobile navigation popover (native Popover API + @starting-style) */
+.nav-mobile-popover {
+  position: fixed;
+  inset-block-start: 64px;
+  inset-inline: 16px;
+  inset-block-end: auto;
+  margin: 0;
+  width: auto;
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  border-radius: 28px;
+  border: 1px solid var(--border-hairline);
+  background-color: #ffffff;
+  padding: 20px;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    display 180ms,
+    overlay 180ms;
+  transition-behavior: allow-discrete;
+}
+
+.nav-mobile-popover:is(:popover-open, .\:popover-open) {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .nav-mobile-popover:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+@supports not selector(:popover-open) {
+  .nav-mobile-popover:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.nav-mobile-popover::backdrop {
+  background-color: rgba(29, 29, 31, 0.16);
+}
+
+/* Tactile press feedback (Emil Kowalski: scale 0.97 on :active, exact property) */
+.ui-press {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-ui) ease,
+    border-color var(--duration-ui) ease,
+    color var(--duration-ui) ease;
+}
+
+.ui-press:active {
+  transform: scale(0.97);
+}
+
+/* Hover-gated card border feedback (touch never triggers sticky hover) */
+.gallery-interactive-card {
+  transition:
+    border-color var(--duration-ui) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.gallery-interactive-card:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-interactive-card:hover {
+    border-color: var(--seniat-blue);
+  }
+}
+
+/* Subtle blur-masked crossfade when switching proposals */
+.asset-swap {
+  transition:
+    opacity var(--duration-swap) var(--ease-out),
+    filter var(--duration-swap) var(--ease-out),
+    transform var(--duration-swap) var(--ease-out);
+}
+
+.asset-swap[data-swapping='true'] {
+  opacity: 0.42;
+  filter: blur(2px);
+  transform: scale(0.985);
+}
+
+/* Surface theme transition on logo stage */
+.surface-switch {
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    color 220ms var(--ease-out);
+}
+
+/* Pill toast notification using native Popover API + interruptible CSS transition */
+.toast-pill {
+  position: fixed;
+  inset-block-start: auto;
+  inset-block-end: 24px;
+  inset-inline-start: 50%;
+  inset-inline-end: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  transform: translate(-50%, 100%) scale(0.96);
+  opacity: 0;
+  transition:
+    opacity var(--duration-toast) ease,
+    transform var(--duration-toast) ease,
+    display var(--duration-toast),
+    overlay var(--duration-toast);
+  transition-behavior: allow-discrete;
+}
+
+.toast-pill:is(:popover-open, .\:popover-open),
+.toast-pill[data-visible='true'] {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+@starting-style {
+  .toast-pill:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    transform: translate(-50%, 100%) scale(0.96);
+  }
+}
+
+@supports not selector(:popover-open) {
+  .toast-pill:not([data-visible='true']) {
+    pointer-events: none;
+  }
+}
+
+/* Navbar active link indicator transition aligned to motion tokens */
+.nav-link-transition {
+  transition: color var(--duration-ui) ease;
+}
+
+.nav-indicator-transition {
+  transition: opacity 180ms var(--ease-out);
+}
+
+/* Blueprint 1x technical safety grid (strictly inside technical measurement canvas) */
+.blueprint-grid {
   background-color: #ffffff;
   background-image:
     linear-gradient(to right, rgba(226, 229, 236, 0.72) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(226, 229, 236, 0.72) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-size: 24px 24px;
 }
 
-.swiss-grid-dark {
+.blueprint-grid-dark {
   background-color: #1a1f53;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-/* Subtle 30-degree isometric brand patterns derived from SIMA isotipo geometry */
-.isometric-pattern-light {
-  background-color: #f4f5f8;
-  background-image:
-    repeating-linear-gradient(30deg, rgba(26, 31, 83, 0.06) 0 1px, transparent 1px 28px),
-    repeating-linear-gradient(150deg, rgba(26, 31, 83, 0.06) 0 1px, transparent 1px 28px);
+/* Custom Range Slider (Georama / SENIAT Blue) */
+.sima-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #e2e5ec;
+  outline: none;
 }
 
-.isometric-pattern-dark {
-  background-color: #1a1f53;
-  background-image:
-    repeating-linear-gradient(30deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 28px),
-    repeating-linear-gradient(150deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 28px);
+.sima-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #1a1f53;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
 }
 
-/* Red accent 1X protection zone hatching */
-.clearspace-hatch-red {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(193, 32, 55, 0.085),
-    rgba(193, 32, 55, 0.085) 5px,
-    transparent 5px,
-    transparent 10px
-  );
+.sima-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #1a1f53;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
 }
 
-.clearspace-hatch-red-dark {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(193, 32, 55, 0.2),
-    rgba(193, 32, 55, 0.2) 5px,
-    transparent 5px,
-    transparent 10px
-  );
+.sima-slider:active::-webkit-slider-thumb {
+  transform: scale(1.1);
 }
 
-/* Cotton paper tactile texture for 01.6 Bajo Relieve */
-.paper-cotton {
-  background-color: #f3f0e8;
-  background-image:
-    radial-gradient(rgba(120, 112, 98, 0.06) 1px, transparent 0),
-    radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 0),
-    linear-gradient(135deg, #f8f6f0 0%, #ede9df 100%);
-  background-size: 14px 14px, 19px 19px, 100% 100%;
-  background-position: 0 0, 7px 9px, 0 0;
-}
-
-/* Matte dark navy cardstock for 01.6 Barniz UV */
-.cardstock-navy {
-  background: radial-gradient(circle at 25% 20%, #232968 0%, #1a1f53 55%, #12163d 100%);
-}
-
-/* Toast animation */
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 14px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
-.animate-toast-in {
-  animation: toast-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Editorial scrollbar */
+/* Subtle editorial scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4f5f8;
+  background: #f5f5f7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cfd5e2;
-  border-radius: 999px;
+  background: #d6d6d6;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #1a1f53;
+}
+
+/* Reduced motion: keep gentle opacity/color cues, remove displacement & scale motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ui-press,
+  .gallery-interactive-card {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .ui-press:active,
+  .gallery-interactive-card:active {
+    transform: none;
+  }
+
+  .asset-swap {
+    transition: opacity 150ms ease;
+  }
+
+  .asset-swap[data-swapping='true'] {
+    opacity: 0.6;
+    filter: none;
+    transform: none;
+  }
+
+  .toast-pill {
+    transform: translate(-50%, 0);
+    transition: opacity 160ms ease, display 160ms, overlay 160ms;
+    transition-behavior: allow-discrete;
+  }
+
+  .nav-mobile-popover {
+    transform: none;
+    transition: opacity 160ms ease, display 160ms, overlay 160ms;
+    transition-behavior: allow-discrete;
+  }
+
+  .sima-slider::-webkit-slider-thumb,
+  .sima-slider::-moz-range-thumb {
+    transition: none;
+  }
+
+  .sima-slider:active::-webkit-slider-thumb {
+    transform: none;
+  }
 }
