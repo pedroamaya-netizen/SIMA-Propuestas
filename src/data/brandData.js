@@ -452,16 +452,10 @@ export const PHOTOS = {
 export const MOCKUPS = {
   desktop: [
     {
-      id: 'desktop-1',
-      label: 'Portal Web · Panel Principal',
-      file: '/mockups/Desktop-1.png',
-      variantNote: 'Header claro con logotipo Horizontal + navegación superior',
-    },
-    {
       id: 'desktop-2',
-      label: 'Portal Web · Vista Operativa',
+      label: 'Portal Web · Panel Operativo',
       file: '/mockups/Desktop-2.png',
-      variantNote: 'Cabecera institucional con variante adaptada al entorno web',
+      variantNote: 'Header claro con logotipo Horizontal y barra lateral institucional',
     },
   ],
   tablet: [

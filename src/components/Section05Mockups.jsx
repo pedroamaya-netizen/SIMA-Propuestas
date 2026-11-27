@@ -5,11 +5,10 @@ import SimaLockup from './SimaLockup.jsx';
 import { IconMonitor, IconSmartphone, IconTablet } from './CustomsIcons.jsx';
 
 export default function Section05Mockups({ activeProposal, isSwapping }) {
-  const [desktopIdx, setDesktopIdx] = useState(0);
   const [tabletFilter, setTabletFilter] = useState('all'); // 'all' | 'portrait' | 'landscape'
   const [mobileView, setMobileView] = useState('devices'); // 'devices' | 'splash'
 
-  const activeDesktop = MOCKUPS.desktop[desktopIdx] || MOCKUPS.desktop[0];
+  const activeDesktop = MOCKUPS.desktop[0];
   const visibleTablets =
     tabletFilter === 'all'
       ? MOCKUPS.tablet
@@ -51,27 +50,9 @@ export default function Section05Mockups({ activeProposal, isSwapping }) {
               </p>
             </div>
 
-            <div
-              role="group"
-              aria-label="Seleccionar vista de escritorio"
-              className="self-start md:self-auto inline-flex p-1 rounded-pill bg-gallery-mist border border-gallery-hairline shrink-0"
-            >
-              {MOCKUPS.desktop.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setDesktopIdx(idx)}
-                  aria-pressed={desktopIdx === idx}
-                  className={`min-h-[34px] px-3.5 py-1 rounded-pill text-[12.5px] ui-press whitespace-nowrap ${
-                    desktopIdx === idx
-                      ? 'bg-seniat-blue text-white font-semibold'
-                      : 'text-ink-primary/80 hover:text-ink-primary font-medium'
-                  }`}
-                >
-                  Vista 0{idx + 1}
-                </button>
-              ))}
-            </div>
+            <span className="self-start md:self-auto px-3.5 py-1.5 rounded-pill bg-gallery-mist border border-gallery-hairline text-[12px] font-medium text-seniat-blue shrink-0">
+              {activeDesktop.label}
+            </span>
           </div>
 
           {/* Flat Browser Hardware Frame */}
