@@ -1,5 +1,6 @@
 import React from 'react';
 import IsotipoAsset from './IsotipoAsset.jsx';
+import { EightStars } from './SimaLockup.jsx';
 import { IconLink } from './CustomsIcons.jsx';
 
 export default function HeroSection({
@@ -14,7 +15,7 @@ export default function HeroSection({
       className="bg-gallery-white py-20 sm:py-24 lg:py-[112px]"
     >
       <div className="max-w-[920px] mx-auto px-5 sm:px-8 flex flex-col items-center text-center">
-        {/* Protagonist Active Isotipo + Official Typographic Lockup */}
+        {/* Protagonist Active Isotipo + Official Typographic Lockup + 8 Stars */}
         <div
           className="asset-swap flex flex-col items-center"
           data-swapping={isSwapping}
@@ -27,7 +28,7 @@ export default function HeroSection({
             />
           </div>
 
-          {/* Official SIMA Typographic Composition */}
+          {/* Official SIMA Typographic Composition + 8 Institutional Stars */}
           <div className="mt-7 sm:mt-8 flex flex-col items-center">
             <span className="text-[52px] sm:text-[68px] font-semibold tracking-sima lowercase leading-[0.9] text-seniat-blue">
               sima
@@ -35,6 +36,10 @@ export default function HeroSection({
             <span className="mt-2.5 text-[14px] sm:text-[16px] font-light lowercase tracking-[0.01em] text-seniat-blue/80">
               sistema integrado de manejo aduanero
             </span>
+            <EightStars
+              className="mt-3 gap-[7px] sm:gap-2 text-seniat-blue"
+              starClassName="w-[10px] h-[10px] sm:w-3 sm:h-3"
+            />
           </div>
         </div>
 

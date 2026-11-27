@@ -300,7 +300,7 @@ export default function Section03Typography() {
                     : 'text-ink-primary/80 font-medium'
                 }`}
               >
-                #1A1F53
+                #272F6E
               </button>
             </div>
           </div>

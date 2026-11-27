@@ -8,6 +8,44 @@ import IsotipoAsset from './IsotipoAsset.jsx';
 import SimaLockup from './SimaLockup.jsx';
 import { IconCheck, IconClose, IconFile, IconFolder } from './CustomsIcons.jsx';
 
+const OFFICIAL_DISPOSITIONS = [
+  {
+    id: 'horizontal',
+    title: 'Principal Horizontal',
+    spec: 'Isotipo izq + "sima" + descriptor + 8 estrellas centradas debajo.',
+    size: 'md',
+    spanClass: 'md:col-span-2 lg:col-span-2',
+  },
+  {
+    id: 'vertical',
+    title: 'Principal Vertical',
+    spec: 'Isotipo arriba + "sima" + descriptor + 8 estrellas centradas abajo.',
+    size: 'md',
+    spanClass: '',
+  },
+  {
+    id: 'sintesis',
+    title: 'Síntesis Horizontal',
+    spec: 'Isotipo + "sima" + 8 estrellas debajo (sin descriptor).',
+    size: 'md',
+    spanClass: '',
+  },
+  {
+    id: 'sintesis-vertical',
+    title: 'Síntesis Vertical',
+    spec: 'Isotipo centrado arriba + "sima" + 8 estrellas debajo (sin descriptor).',
+    size: 'md',
+    spanClass: '',
+  },
+  {
+    id: 'extendida',
+    title: 'Extendida',
+    spec: 'Isotipo + "sima" con 8 estrellas | línea divisoria 1px | descriptor a la derecha.',
+    size: 'sm',
+    spanClass: 'md:col-span-2 lg:col-span-2',
+  },
+];
+
 const COLOR_VERSIONS = [
   {
     id: 'full-light',
@@ -20,10 +58,10 @@ const COLOR_VERSIONS = [
   },
   {
     id: 'negative-dark',
-    title: 'Negativa Blanca sobre #1A1F53',
+    title: 'Negativa Blanca sobre #272F6E',
     surface: 'dark',
     tone: 'mono-white',
-    badge: '#1A1F53',
+    badge: '#272F6E',
     cardClass: 'bg-seniat-blue border-seniat-blue text-white',
     caption: 'Versión 100% blanca para cabeceras oscuras, modo oscuro y superposiciones.',
   },
@@ -142,7 +180,7 @@ const INCORRECT_USAGES = [
       <div
         style={{
           transform: 'perspective(220px) rotateX(18deg) rotateY(-12deg)',
-          filter: 'drop-shadow(6px 10px 4px rgba(26,31,83,0.45))',
+          filter: 'drop-shadow(6px 10px 4px rgba(39,47,110,0.45))',
         }}
       >
         <SimaLockup proposal={proposal} variant="sintesis" size="sm" />
@@ -203,13 +241,34 @@ const FILE_TREE = [
   },
 ];
 
-export default function Section01Logo({ activeProposal, isSwapping }) {
-  const [seniatLogoSrc, setSeniatLogoSrc] = useState('/logos/SVG/Logo-seniat.svg');
+const SENIAT_POSITIVE_CHAIN = [
+  '/logos/SVG/Logo SENIAT/seniat-sintesis-horizontal-positivo.svg',
+  '/logos/PNG/Logo SENIAT/seniat-sintesis-horizontal-positivo.png',
+  '/logos/PNG/Logo-seniat.png',
+];
 
-  const handleSeniatLogoError = () => {
-    if (seniatLogoSrc !== '/logos/PNG/Logo-seniat.png') {
-      setSeniatLogoSrc('/logos/PNG/Logo-seniat.png');
-    }
+const SENIAT_NEGATIVE_CHAIN = [
+  '/logos/SVG/Logo SENIAT/seniat-sintesis-horizontal-negativo.svg',
+  '/logos/PNG/Logo SENIAT/seniat-sintesis-horizontal-negativo.png',
+];
+
+export default function Section01Logo({ activeProposal, isSwapping }) {
+  const [archSurface, setArchSurface] = useState('light');
+  const [seniatPosIdx, setSeniatPosIdx] = useState(0);
+  const [seniatNegIdx, setSeniatNegIdx] = useState(0);
+
+  const isArchDark = archSurface === 'dark';
+
+  const handleSeniatPosError = () => {
+    setSeniatPosIdx((prev) =>
+      prev + 1 < SENIAT_POSITIVE_CHAIN.length ? prev + 1 : prev
+    );
+  };
+
+  const handleSeniatNegError = () => {
+    setSeniatNegIdx((prev) =>
+      prev + 1 < SENIAT_NEGATIVE_CHAIN.length ? prev + 1 : prev
+    );
   };
 
   return (
@@ -291,6 +350,95 @@ export default function Section01Logo({ activeProposal, isSwapping }) {
             </div>
           </div>
         </article>
+
+        {/* 1B. ARQUITECTURA Y DISPOSICIONES OFICIALES (CON LAS 8 ESTRELLAS) */}
+        <div className="space-y-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="max-w-[60ch]">
+              <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-editorial text-ink-primary">
+                Arquitectura y Disposiciones Oficiales (8 Estrellas)
+              </h3>
+              <p className="mt-1.5 text-[14.5px] text-ink-secondary">
+                Todas las variantes oficiales incorporan las 8 estrellas institucionales alineadas en #272F6E sobre claro o #FFFFFF sobre fondo oscuro.
+              </p>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Alternar superficie de las disposiciones oficiales"
+              className="self-start md:self-auto inline-flex p-1 rounded-pill bg-white border border-gallery-hairline shrink-0"
+            >
+              <button
+                type="button"
+                onClick={() => setArchSurface('light')}
+                aria-pressed={!isArchDark}
+                className={`min-h-[34px] px-4 py-1 rounded-pill text-[12.5px] ui-press ${
+                  !isArchDark
+                    ? 'bg-seniat-blue text-white font-semibold'
+                    : 'text-ink-primary/80 hover:text-ink-primary font-medium'
+                }`}
+              >
+                Claro · #FFFFFF
+              </button>
+              <button
+                type="button"
+                onClick={() => setArchSurface('dark')}
+                aria-pressed={isArchDark}
+                className={`min-h-[34px] px-4 py-1 rounded-pill text-[12.5px] ui-press ${
+                  isArchDark
+                    ? 'bg-seniat-blue text-white font-semibold'
+                    : 'text-ink-primary/80 hover:text-ink-primary font-medium'
+                }`}
+              >
+                Oscuro · #272F6E
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {OFFICIAL_DISPOSITIONS.map((disp) => (
+              <article
+                key={disp.id}
+                data-surface={isArchDark ? 'dark' : 'light'}
+                className={`rounded-gallery border p-7 flex flex-col justify-between surface-switch ${disp.spanClass} ${
+                  isArchDark
+                    ? 'bg-seniat-blue border-seniat-blue text-white'
+                    : 'bg-white border-gallery-hairline text-ink-primary'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="text-[16px] font-semibold tracking-ui">{disp.title}</h4>
+                  <span
+                    className={`px-3 py-1 rounded-pill text-[11px] font-medium ${
+                      isArchDark ? 'bg-white/10 text-white/85' : 'bg-gallery-mist text-seniat-blue'
+                    }`}
+                  >
+                    8 Estrellas
+                  </span>
+                </div>
+
+                <div className="my-8 min-h-[124px] flex items-center justify-center px-2 overflow-x-auto">
+                  <div className="asset-swap" data-swapping={isSwapping}>
+                    <SimaLockup
+                      proposal={activeProposal}
+                      variant={disp.id}
+                      surface={archSurface}
+                      size={disp.size}
+                    />
+                  </div>
+                </div>
+
+                <p
+                  className={`pt-4 border-t border-current/10 text-[12.5px] leading-[1.5] ${
+                    isArchDark ? 'text-white/80' : 'text-ink-secondary'
+                  }`}
+                >
+                  {disp.spec}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
 
         {/* 2. CONSTRUCCIÓN GEOMÉTRICA + 3. ÁREA DE SEGURIDAD Y REDUCCIÓN MÍNIMA (PX ONLY) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -725,27 +873,59 @@ export default function Section01Logo({ activeProposal, isSwapping }) {
               </p>
             </div>
 
-            <div className="my-7 rounded-[20px] border border-gallery-hairline bg-white px-6 py-11 flex items-center justify-center overflow-x-auto">
-              <div className="inline-flex items-center gap-6 sm:gap-8 shrink-0">
-                <div className="asset-swap shrink-0" data-swapping={isSwapping}>
-                  <SimaLockup proposal={activeProposal} variant="sintesis" size="sm" />
-                </div>
+            <div className="my-6 space-y-4">
+              {/* Co-branding sobre fondo claro (#FFFFFF) */}
+              <div className="rounded-[20px] border border-gallery-hairline bg-white px-6 py-9 flex items-center justify-center overflow-x-auto">
+                <div className="inline-flex items-center gap-6 sm:gap-8 shrink-0">
+                  <div className="asset-swap shrink-0" data-swapping={isSwapping}>
+                    <SimaLockup proposal={activeProposal} variant="sintesis" surface="light" size="sm" />
+                  </div>
 
-                <span
-                  aria-hidden="true"
-                  className="w-px h-12 bg-seniat-blue shrink-0"
-                />
-
-                <div className="flex items-center justify-center shrink-0">
-                  <img
-                    src={seniatLogoSrc}
-                    alt="Logotipo oficial SENIAT"
-                    onError={handleSeniatLogoError}
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    className="h-[44px] sm:h-[48px] w-auto object-contain select-none translate-y-[2px]"
+                  <span
+                    aria-hidden="true"
+                    className="w-px h-12 bg-seniat-blue shrink-0"
                   />
+
+                  <div className="flex items-center justify-center shrink-0">
+                    <img
+                      src={SENIAT_POSITIVE_CHAIN[seniatPosIdx]}
+                      alt="Logotipo oficial SENIAT positivo"
+                      onError={handleSeniatPosError}
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      className="h-[46px] sm:h-[50px] w-auto object-contain select-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Co-branding sobre fondo oscuro (#272F6E) */}
+              <div
+                data-surface="dark"
+                className="rounded-[20px] border border-seniat-blue bg-seniat-blue px-6 py-9 flex items-center justify-center overflow-x-auto"
+              >
+                <div className="inline-flex items-center gap-6 sm:gap-8 shrink-0">
+                  <div className="asset-swap shrink-0" data-swapping={isSwapping}>
+                    <SimaLockup proposal={activeProposal} variant="sintesis" surface="dark" size="sm" />
+                  </div>
+
+                  <span
+                    aria-hidden="true"
+                    className="w-px h-12 bg-white/60 shrink-0"
+                  />
+
+                  <div className="flex items-center justify-center shrink-0">
+                    <img
+                      src={SENIAT_NEGATIVE_CHAIN[seniatNegIdx]}
+                      alt="Logotipo oficial SENIAT negativo"
+                      onError={handleSeniatNegError}
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      className="h-[46px] sm:h-[50px] w-auto object-contain select-none"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

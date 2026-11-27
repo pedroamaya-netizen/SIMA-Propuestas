@@ -226,7 +226,7 @@ export default function Section04Resources({ activeProposal, isSwapping }) {
                 Iconografía Lineal Aduanera Completa (10 Servicios)
               </h3>
               <p className="mt-1.5 text-[14.5px] text-ink-secondary">
-                Trazo uniforme <strong className="font-semibold text-ink-primary">1.5px</strong> sobre retícula óptica <strong className="font-semibold text-ink-primary">24×24</strong> con terminaciones redondeadas (#1A1F53 sobre claro / #FFFFFF sobre oscuro).
+                Trazo uniforme <strong className="font-semibold text-ink-primary">1.5px</strong> sobre retícula óptica <strong className="font-semibold text-ink-primary">24×24</strong> con terminaciones redondeadas (#272F6E sobre claro / #FFFFFF sobre oscuro).
               </p>
             </div>
 
@@ -245,7 +245,7 @@ export default function Section04Resources({ activeProposal, isSwapping }) {
                     : 'text-ink-primary/80 font-medium'
                 }`}
               >
-                Claro (#1A1F53)
+                Claro (#272F6E)
               </button>
               <button
                 type="button"
@@ -329,7 +329,7 @@ export default function Section04Resources({ activeProposal, isSwapping }) {
             <div className="rounded-gallery border border-seniat-blue overflow-hidden bg-seniat-blue text-white" data-surface="dark">
               <div className="h-32 pattern-isometric-dark border-b border-white/15" aria-hidden="true" />
               <div className="p-5">
-                <h4 className="text-[14.5px] font-semibold">Trama Isométrica Oscura (#1A1F53)</h4>
+                <h4 className="text-[14.5px] font-semibold">Trama Isométrica Oscura (#272F6E)</h4>
                 <p className="mt-1 text-[12.5px] text-white/75">
                   Textura geométrica ligera para banners de portada, splash screens y modo oscuro.
                 </p>
@@ -362,7 +362,7 @@ export default function Section04Resources({ activeProposal, isSwapping }) {
                   <SimaLockup proposal={activeProposal} variant="horizontal" surface="dark" tone="mono-white" size="sm" />
                 </div>
                 <p className="mt-5 text-[13.5px] font-light text-white/80 max-w-[44ch]">
-                  Borde inferior con curva suave en plano puro (#1A1F53 + arco #FFC60A) para encabezados de portales y boletines digitales.
+                  Borde inferior con curva suave en plano puro (#272F6E + arco #FFC60A) para encabezados de portales y boletines digitales.
                 </p>
 
                 <svg viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true" className="absolute bottom-0 left-0 w-full h-9 block">
@@ -405,7 +405,7 @@ export default function Section04Resources({ activeProposal, isSwapping }) {
                       <IsotipoAsset proposal={activeProposal} surface="dark" tone="mono-white" className="w-full h-full" />
                     </div>
                   </div>
-                  <span className="text-[11.5px] text-ink-secondary">Negativo #1A1F53</span>
+                  <span className="text-[11.5px] text-ink-secondary">Negativo #272F6E</span>
                 </div>
 
                 {/* Squircle App Icon (Clean White Canvas for Full Color Clarity) */}

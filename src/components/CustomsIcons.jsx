@@ -3,7 +3,7 @@ import React from 'react';
 /**
  * Complete Linear Customs Iconography — 10-icon official digital set
  * Specs: 1.5px uniform stroke, 24x24 optical grid, rounded caps & joins.
- * Colors: #1A1F53 on light / #FFFFFF on dark.
+ * Colors: #272F6E on light / #FFFFFF on dark.
  * Strictly domain iconography for Section 04 — NEVER replaces the SIMA isotipo.
  */
 export const CUSTOMS_ICONS = [

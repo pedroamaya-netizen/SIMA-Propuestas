@@ -117,7 +117,7 @@ export default function Section05Mockups({ activeProposal, isSwapping }) {
                 Mockups Tablet — Vertical y Horizontal
               </h3>
               <p className="mt-1 text-[14px] text-ink-secondary">
-                Adaptación de la variante principal en barras institucionales #1A1F53 para inspección y confrontación en patio aduanero.
+                Adaptación de la variante principal en barras institucionales #272F6E para inspección y confrontación en patio aduanero.
               </p>
             </div>
 

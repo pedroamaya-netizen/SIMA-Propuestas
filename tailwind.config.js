@@ -20,7 +20,7 @@ export default {
           secondary: '#707070',
         },
         seniat: {
-          blue: '#1A1F53',
+          blue: '#272F6E',
           red: '#C12037',
           yellow: '#FFC60A',
           white: '#FFFFFF',

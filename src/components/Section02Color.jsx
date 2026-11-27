@@ -146,7 +146,7 @@ export default function Section02Color({ onCopyColor }) {
                 aria-label="Proporción cromática: 60% neutro, 30% Azul Institucional, 10% acentos"
               >
                 <div style={{ width: '60%', backgroundColor: '#FFFFFF' }} />
-                <div style={{ width: '30%', backgroundColor: '#1A1F53' }} />
+                <div style={{ width: '30%', backgroundColor: '#272F6E' }} />
                 <div style={{ width: '5%', backgroundColor: '#FFC60A' }} />
                 <div style={{ width: '5%', backgroundColor: '#C12037' }} />
               </div>
@@ -208,7 +208,7 @@ export default function Section02Color({ onCopyColor }) {
                       </div>
                     </div>
                     <span className="text-[10px] text-white/60 tabular-nums-georama">
-                      30% · #1A1F53
+                      30% · #272F6E
                     </span>
                   </div>
 

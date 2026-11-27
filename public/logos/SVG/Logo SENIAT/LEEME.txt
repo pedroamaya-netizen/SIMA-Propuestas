@@ -1,0 +1,16 @@
+Logos SENIAT en SVG (vectoriales), las mismas 10 versiones del kit oficial «Logos SENIAT (PNG)» + el isotipo.
+
+principal-horizontal   S + seniat, descriptor debajo y estrellas
+principal-vertical     S arriba, seniat, descriptor y estrellas
+sintesis-horizontal    S + seniat y estrellas (sin descriptor)
+sintesis-vertical      S arriba, seniat y estrellas (sin descriptor)
+horizontal-extendida   S + seniat con estrellas, barra y descriptor a la derecha
+isotipo                solo las tres S (sirve en fondo claro y oscuro)
+
+positivo = para fondo claro (letras en azul #29306F, estrellas #343D91)
+negativo = para fondo oscuro (letras y estrellas en blanco)
+
+Origen: las S, la palabra «seniat» y las estrellas son los vectores oficiales que usa el portal;
+el descriptor está en Georama (Regular y Bold) convertido a trazos. Cada versión se armó con las
+medidas exactas de los PNG oficiales y se comparó contra ellos (coinciden, solo difieren los bordes
+por el suavizado). Si el equipo de comunicaciones tiene los archivos fuente (AI/PDF), esos mandan.
